@@ -27,6 +27,7 @@ jobs:
           mkdir -p dist
           cp index.html order-success.html sw.js dist/
           cp -R assets vendor dist/
+          cp -R huajian-world dist/
           touch dist/.nojekyll
 
       - name: Configure Pages
