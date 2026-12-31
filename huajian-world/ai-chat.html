@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdd">
+  <meta name="description" content="花间世 AI 导览：用几个问题，快速看懂库淑兰旬邑彩贴剪纸与移动端页面。">
+  <title>花间世 · AI 导览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b94130'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='serif' font-weight='700' fill='%23fffaf0'%3E%E8%8A%B1%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #f4ecdd;
+      --paper-deep: #eadfca;
+      --paper-light: #fffaf0;
+      --ink: #1d211d;
+      --ink-soft: #5f6259;
+      --red: #b94130;
+      --red-dark: #893126;
+      --green: #315c49;
+      --ochre: #c98f2e;
+      --line: rgba(29, 33, 29, .18);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+    }
+
+    button,
+    input { font: inherit; }
+
+    button,
+    a { -webkit-tap-highlight-color: transparent; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--ochre);
+      outline-offset: 3px;
+    }
+
+    .paper-cut {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .paper-cut::before,
+    .paper-cut::after {
+      position: absolute;
+      content: "";
+      border: 16px solid var(--red);
+      opacity: .075;
+      transform: rotate(45deg);
+    }
+
+    .paper-cut::before {
+      top: 92px;
+      right: -74px;
+      width: 192px;
+      height: 192px;
+      border-radius: 42px 42px 10px 42px;
+    }
+
+    .paper-cut::after {
+      bottom: 176px;
+      left: -86px;
+      width: 176px;
+      height: 176px;
+      border-color: var(--green);
+      border-radius: 50% 10px 50% 50%;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 720px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 0 16px calc(126px + var(--safe-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .seal {
+      display: grid;
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--red-dark);
+      background: var(--red);
+      color: var(--paper-light);
+      font: 700 21px/1 "STSong", "SimSun", serif;
+      transform: rotate(-3deg);
+    }
+
+    .brand-copy { min-width: 0; }
+
+    .brand-copy b {
+      display: block;
+      overflow: hidden;
+      font: 700 18px/1.25 "STSong", "SimSun", serif;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-copy small {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .site-link {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-link:hover { background: var(--ink); color: var(--paper-light); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 28px 2px 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .17em;
+    }
+
+    h1 {
+      margin: 0;
+      font: 700 clamp(30px, 8vw, 48px)/1.05 "STSong", "SimSun", serif;
+      letter-spacing: -.03em;
+    }
+
+    .intro p {
+      max-width: 32em;
+      margin: 12px 0 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .intro-number {
+      align-self: start;
+      padding-top: 22px;
+      color: var(--red);
+      font: 700 13px/1 "Consolas", monospace;
+      writing-mode: vertical-rl;
+      letter-spacing: .18em;
+    }
+
+    .quick {
+      padding: 18px 0 24px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .section-label::after {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .prompt {
+      display: flex;
+      min-height: 70px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: rgba(255, 250, 240, .86);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .prompt:hover,
+    .prompt:active {
+      border-color: var(--red);
+      background: var(--red);
+      color: var(--paper-light);
+    }
+
+    .prompt span {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .prompt b {
+      flex: 0 0 auto;
+      color: var(--red);
+      font: 700 20px/1 "STSong", "SimSun", serif;
+    }
+
+    .prompt:hover b,
+    .prompt:active b { color: var(--paper-light); }
+
+    .conversation {
+      padding-bottom: 8px;
+    }
+
+    .messages {
+      display: grid;
+      gap: 14px;
+    }
+
+    .message {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .avatar {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--red);
+      background: var(--red);
+      color: var(--paper-light);
+      font: 700 14px/1 "STSong", "SimSun", serif;
+    }
+
+    .message.user .avatar {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .bubble-wrap { min-width: 0; }
+
+    .bubble-meta {
+      margin: 0 0 5px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .bubble {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .92);
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .message.user .bubble {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper-light);
+    }
+
+    .message.error .bubble { border-color: var(--red); }
+
+    .retry {
+      margin: 8px 0 0 40px;
+      padding: 7px 11px;
+      border: 1px solid var(--red);
+      background: transparent;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      min-height: 22px;
+    }
+
+    .typing-dots i {
+      width: 5px;
+      height: 5px;
+      background: var(--red);
+      animation: blink 1s infinite steps(1, end);
+    }
+
+    .typing-dots i:nth-child(2) { animation-delay: .17s; }
+    .typing-dots i:nth-child(3) { animation-delay: .34s; }
+
+    @keyframes blink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: .2; }
+    }
+
+    .composer {
+      position: fixed;
+      z-index: 10;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .composer-inner {
+      width: min(100%, 688px);
+      margin: 0 auto;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .input-row input {
+      width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-light);
+      color: var(--ink);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .input-row input::placeholder { color: #85877f; }
+
+    .send {
+      min-width: 68px;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--red);
+      border-radius: 0;
+      background: var(--red);
+      color: var(--paper-light);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .send:disabled,
+    .prompt:disabled {
+      cursor: wait;
+      opacity: .5;
+    }
+
+    .composer-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      color: var(--ink-soft);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .composer-foot a { color: var(--red); }
+
+    .noscript {
+      margin: 16px;
+      padding: 14px;
+      border: 1px solid var(--red);
+      background: var(--paper-light);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 420px) {
+      .app { padding-right: 12px; padding-left: 12px; }
+      .intro { padding-top: 22px; }
+      .prompt { min-height: 66px; padding: 10px; }
+      .prompt span { font-size: 12px; }
+      .bubble { font-size: 13px; }
+    }
+
+    @media (max-width: 340px) {
+      .prompt-grid { grid-template-columns: 1fr; }
+      .site-link { padding: 7px 8px; font-size: 11px; }
+      .brand-copy small { display: none; }
+      .composer { padding-right: 8px; padding-left: 8px; }
+      .send { min-width: 58px; padding: 0 10px; }
+      .composer-foot span { max-width: 20em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-cut" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="花间世 AI 导览首页">
+        <span class="seal" aria-hidden="true">花</span>
+        <span class="brand-copy">
+          <b>花间世 · AI 导览</b>
+          <small>库淑兰 · 旬邑彩贴剪纸</small>
+        </span>
+      </a>
+      <a class="site-link" href="https://qiuyilingimd.github.io/luminara-commerce/huajian-world/" target="_blank" rel="noopener">打开 H5 ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">HUA JIAN SHI / GUIDE</p>
+          <h1 id="pageTitle">只聊这一页，<br>三十秒看懂。</h1>
+          <p>点一个问题，或问你想知道的。回答保持简短，不把展览讲成论文。</p>
+        </div>
+        <span class="intro-number" aria-hidden="true">N° 01</span>
+      </section>
+
+      <section class="quick" aria-labelledby="quickTitle">
+        <p class="section-label" id="quickTitle">从这里开始</p>
+        <div class="prompt-grid" id="promptGrid">
+          <button class="prompt" type="button" data-prompt="30秒看懂这个页面">
+            <span>30 秒看懂<br>这个页面</span><b>↗</b>
+          </button>
+          <button class="prompt" type="button" data-prompt="库淑兰剪纸有什么特点">
+            <span>库淑兰剪纸<br>有什么特点</span><b>↗</b>
+          </button>
+          <button class="prompt" type="button" data-prompt="小梅花怎么一步步叠">
+            <span>小梅花怎么<br>一步步叠</span><b>↗</b>
+          </button>
+          <button class="prompt" type="button" data-prompt="哪几张是我的个人习作">
+            <span>哪几张是<br>我的个人习作</span><b>↗</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="conversation" aria-labelledby="chatTitle">
+        <p class="section-label" id="chatTitle">导览对话</p>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <article class="message assistant">
+            <div class="avatar" aria-hidden="true">花</div>
+            <div class="bubble-wrap">
+              <p class="bubble-meta">花间世导览</p>
+              <p class="bubble">你好。我熟悉这个页面的 15 幕、作品歌谣、叠贴方法和四瓶个人习作。选一个问题，或直接输入你的问题。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <div class="composer-inner">
+      <div class="input-row">
+        <input id="question" name="question" type="text" maxlength="100" placeholder="问一个关于这页的小问题…" aria-label="输入问题">
+        <button class="send" id="sendButton" type="submit">发送</button>
+      </div>
+      <div class="composer-foot">
+        <span>AI 繁忙时自动读页面知识库，内容以正文为准。</span>
+        <a href="https://qiuyilingimd.github.io/luminara-commerce/huajian-world/" target="_blank" rel="noopener">回到页面</a>
+      </div>
+    </div>
+  </form>
+
+  <noscript>
+    <p class="noscript">这个 AI 导览需要启用 JavaScript。你也可以直接打开 <a href="https://qiuyilingimd.github.io/luminara-commerce/huajian-world/">《花间世》移动端页面</a>。</p>
+  </noscript>
+
+  <script>
+    (() => {
+      const API_ENDPOINT = "https://text.pollinations.ai/openai";
+      const SITE_URL = "https://qiuyilingimd.github.io/luminara-commerce/huajian-world/";
+      const SYSTEM_PROMPT = `
+你是“花间世”移动端展览页的简洁 AI 导览。只能依据下面的页面事实回答；页面没有说明的内容，直接说“页面未说明”，不要编造。
+
+页面事实：
+1. 这是介绍库淑兰与旬邑彩贴剪纸的 15 幕移动端长页，地址是 ${SITE_URL}。
+2. 顺序包括：封面、植物生长主视觉、眨眼序章、四瓶个人习作、作品欣赏与歌谣/讲解、纪录片、技法、构图、八步工序、“自己动手”叠贴工坊、结尾。
+3. 四瓶里的作品是用户以库淑兰为灵感做的个人习作，不是库淑兰原作。四件名为：紫底生枝、瓶身即花园、对生之树、从瓶口长出树冠。
+4. “自己动手”按书稿小梅花纹样分四步：黄点 → 绿蕊 → 橘瓣 → 外瓣。重点讲清“从中心向外、逐层换色、形状不完全等比例放大”。
+5. 页面音频是展陈合成朗读，不是库淑兰原声。
+6. 库淑兰剪纸的视觉特点可概括为：纯色纸叠贴、较少依赖透视、常用对称与重复、求满但保留清晰主体、彩色锯齿轮廓和层叠花饰。
+
+表达要求：
+- 中文回答，120—220 字，最多 3 个短点。
+- 口语、清楚、不展开长篇背景，不重复问题。
+- 先直接给答案，再补一句页面里可以看哪里。
+- 不声称拥有页面以外的资料，不虚构年代、尺寸、引文或库淑兰原话。`;
+
+      const offlineAnswers = {
+        "30秒看懂这个页面": "这页用 15 幕讲库淑兰与旬邑彩贴剪纸：封面和生长主视觉先进入，再经过眨眼序章、四瓶个人习作、作品欣赏与歌谣、纪录片，最后学习技法、构图和八步工序，并亲手叠一朵小梅花。",
+        "库淑兰剪纸有什么特点": "先记三点：用纯色纸一层层叠贴，颜色直接而鲜明；常用对称和重复，把人物、花树与神龛组织得很稳；画面求满，却靠主体、衬边和轮廓保持清楚。页面“技法”和“构图”里都有对应作品。",
+        "小梅花怎么一步步叠": "按书稿的小梅花纹样，从中心向外做：先贴黄点，再加绿蕊，接着叠橘色花瓣，最后补外瓣。每一层都要换色、改变轮廓，不能只是把小花瓣按比例放大。",
+        "哪几张是我的个人习作": "四瓶对应四件个人习作：紫底生枝、瓶身即花园、对生之树、从瓶口长出树冠。它们是你以库淑兰为灵感的创作，不是库淑兰原作。点击四只瓶口可以逐件查看。"
+      };
+
+      const messagesEl = document.getElementById("messages");
+      const promptGrid = document.getElementById("promptGrid");
+      const form = document.getElementById("composer");
+      const input = document.getElementById("question");
+      const sendButton = document.getElementById("sendButton");
+      const history = [{ role: "system", content: SYSTEM_PROMPT.trim() }];
+      let busy = false;
+      let nextApiAttemptAt = 0;
+
+      function matchKnownAnswer(question) {
+        if (offlineAnswers[question]) return offlineAnswers[question];
+        const text = question.toLowerCase().replace(/\s+/g, "");
+
+        if (/你好|嗨|在吗|你是谁/.test(text)) {
+          return "你好，我是《花间世》的简短导览。可以问我页面顺序、库淑兰剪纸特点、四瓶个人习作、歌谣作品，或“小梅花”的叠贴方法。";
+        }
+        if (/歌谣|音频|声音|朗读|听|十二月|太阳星|黄狗|喂猪|喂狗/.test(text)) {
+          return "作品欣赏里有歌谣原词与作品讲解，重点可看《十二月花》《无人敬我太阳星》《黄狗咬谁哩》和《喂猪》片段；《剪花娘子》《喂狗》等以作品讲解为主。页面音频是展陈合成朗读，不是库淑兰原声。";
+        }
+        if (/技法|单剪|复叠|衬底|衬边|点缘|怎么剪|怎样剪/.test(text)) {
+          return "页面把技法拆成五种：单剪靠外形，复叠剪做出同形多色，衬底把主体托出来，衬边隔开相邻颜色，点缘贴沿轮廓加小圆点或月牙。它们一起解决“颜色很满，但轮廓仍要读得清”的问题。";
+        }
+        if (/构图|散点|透视|对称|求满|纯色|颜色|造型|风格|特点/.test(text)) {
+          return "库淑兰剪纸的视觉特点可以先记三点：纯色纸叠贴，少依赖透视；常用对称与重复稳定画面；求满，但会用深色衬底、窄衬边和清晰主体把层次隔开。花、蝶、人物和器物常被并排放在同一纸面。";
+        }
+        if (/小梅花|叠贴|叠纸|自己做|动手|游戏|步骤|黄点|绿蕊|橘瓣|外瓣/.test(text)) {
+          return "按书稿的小梅花纹样从中心向外做：先贴黄点，再加绿蕊，接着叠橘色花瓣，最后补外瓣。四层就要收住；每层都换色、改变轮廓，不能只是把同一形状等比例放大。";
+        }
+        if (/个人|习作|四瓶|瓶子|瓶口|紫底|瓶身|对生|树冠|你的作品/.test(text)) {
+          return "四瓶对应四件个人习作：紫底生枝、瓶身即花园、对生之树、从瓶口长出树冠。它们是你以库淑兰为灵感的创作，不是库淑兰原作。点击四只瓶口可以逐件查看。";
+        }
+        if (/纪录片|视频|结尾|片尾|了解库淑兰/.test(text)) {
+          return "作品欣赏之后会进入纪录片，用影像补充库淑兰的经历与创作背景；随后再转到技法、构图和八步工序。章节目录和页面底部的继续按钮都能带你往下走。";
+        }
+        if (/顺序|结构|页面|15幕|十五幕|怎么看|导览|30秒|三十秒/.test(text)) {
+          return offlineAnswers["30秒看懂这个页面"];
+        }
+        return "";
+      }
+
+      function localAnswer(question) {
+        return matchKnownAnswer(question)
+          || "这个问题页面里没有直接说明。你可以换一种问法，或问：页面顺序、库淑兰剪纸特点、四瓶个人习作、歌谣作品、小梅花怎么叠。";
+      }
+
+      function addMessage(role, text, options = {}) {
+        const article = document.createElement("article");
+        article.className = `message ${role}${options.error ? " error" : ""}`;
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = role === "user" ? "问" : "花";
+
+        const wrap = document.createElement("div");
+        wrap.className = "bubble-wrap";
+
+        const meta = document.createElement("p");
+        meta.className = "bubble-meta";
+        meta.textContent = role === "user"
+          ? "你"
+          : options.offline
+            ? "导览知识库"
+            : "花间世导览";
+
+        const bubble = document.createElement("p");
+        bubble.className = "bubble";
+        bubble.textContent = text;
+
+        wrap.append(meta, bubble);
+
+        if (options.retryPrompt) {
+          const retry = document.createElement("button");
+          retry.className = "retry";
+          retry.type = "button";
+          retry.textContent = "再试一次";
+          retry.addEventListener("click", () => {
+            article.remove();
+            ask(options.retryPrompt);
+          });
+          wrap.append(retry);
+        }
+
+        article.append(avatar, wrap);
+        messagesEl.append(article);
+        article.scrollIntoView({ block: "end", behavior: "smooth" });
+        return article;
+      }
+
+      function addThinking() {
+        const article = document.createElement("article");
+        article.className = "message assistant";
+        article.dataset.thinking = "true";
+        article.innerHTML = `
+          <div class="avatar" aria-hidden="true">花</div>
+          <div class="bubble-wrap">
+            <p class="bubble-meta">花间世导览</p>
+            <p class="bubble"><span class="typing-dots" aria-label="正在组织简短回答"><i></i><i></i><i></i></span></p>
+          </div>`;
+        messagesEl.append(article);
+        article.scrollIntoView({ block: "end", behavior: "smooth" });
+        return article;
+      }
+
+      function setBusy(value) {
+        busy = value;
+        sendButton.disabled = value;
+        input.disabled = value;
+        promptGrid.querySelectorAll("button").forEach((button) => {
+          button.disabled = value;
+        });
+        if (!value) input.focus({ preventScroll: true });
+      }
+
+      function cleanAnswer(text) {
+        return String(text || "")
+          .replace(/^```[\s\S]*?\n/, "")
+          .replace(/```$/g, "")
+          .replace(/^#+\s*/gm, "")
+          .replace(/\*\*(.*?)\*\*/g, "$1")
+          .replace(/^[-*]\s+/gm, "· ")
+          .trim()
+          .slice(0, 360);
+      }
+
+      async function requestGuide(question) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 26000);
+        try {
+          const response = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "openai",
+              messages: [
+                ...history,
+                { role: "user", content: question }
+              ],
+              private: true
+            }),
+            signal: controller.signal
+          });
+          if (!response.ok) {
+            if (response.status === 402) {
+              const retryAfter = Number(response.headers.get("Retry-After")) || 45;
+              nextApiAttemptAt = Date.now() + Math.max(retryAfter, 45) * 1000;
+            }
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const answer = cleanAnswer(data?.choices?.[0]?.message?.content);
+          if (!answer) throw new Error("Empty response");
+          return answer;
+        } finally {
+          window.clearTimeout(timer);
+        }
+      }
+
+      async function ask(rawQuestion) {
+        const question = String(rawQuestion || "").trim().slice(0, 100);
+        if (!question || busy) return;
+
+        setBusy(true);
+        if (question !== input.value.trim()) input.value = "";
+        addMessage("user", question);
+        const known = matchKnownAnswer(question);
+        if (known) {
+          addMessage("assistant", known, { offline: true });
+          setBusy(false);
+          return;
+        }
+        const thinking = addThinking();
+
+        try {
+          if (Date.now() < nextApiAttemptAt) {
+            throw new Error("Free AI cooldown");
+          }
+          const answer = await requestGuide(question);
+          thinking.remove();
+          addMessage("assistant", answer);
+          history.push(
+            { role: "user", content: question },
+            { role: "assistant", content: answer }
+          );
+          if (history.length > 11) history.splice(1, 2);
+        } catch (error) {
+          thinking.remove();
+          addMessage("assistant", localAnswer(question), { offline: true });
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      promptGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-prompt]");
+        if (!button) return;
+        ask(button.dataset.prompt);
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        ask(input.value);
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
